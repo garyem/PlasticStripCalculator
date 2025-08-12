@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastic Strip Calculator</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --background: #f5f5f5;
+            --card: #ffffff;
+            --text: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+        
+        /* Claymorphic Logo */
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 15px 30px rgba(0,0,0,0.1),
+                inset 0 -10px 20px rgba(255,255,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo::before {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            top: -20px;
+            left: -20px;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            bottom: -15px;
+            right: -15px;
+            transform: rotate(45deg);
+        }
+        
+        .logo-inner {
+            width: 80px;
+            height: 80px;
+            background-color: #BBDEFB;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #2196F3;
+            z-index: 2;
+        }
+        
+        .logo-icon {
+            color: #4CAF50;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Updated Result Style to Match Image */
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .result-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+            line-height: 1.3;
+        }
+        
+        .result-detail {
+            font-size: 16px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .unit-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .unit-toggle button {
+            width: auto;
+            padding: 8px 16px;
+            margin: 0 5px;
+            background-color: #e0e0e0;
+            color: var(--text);
+        }
+        
+        .unit-toggle button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .illustration {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .logo-inner {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Claymorphic Logo -->
+        <div class="logo">
+            <div class="logo-inner">
+                <div class="logo-icon">PSC</div>
+            </div>
+        </div>
+        
+        <h1>Plastic Strip Calculator</h1>
+        
+        <div class="illustration">
+            <svg width="200" height="120" viewBox="0 0 200 120">
+                <rect x="50" y="20" width="100" height="80" fill="#BBDEFB" stroke="#2196F3" stroke-width="2"/>
+                <path d="M50,20 C70,10 130,10 150,20 L150,100 C130,90 70,90 50,100 Z" fill="#E3F2FD" stroke="#2196F3" stroke-width="1" stroke-dasharray="5,3"/>
+                <path d="M50,30 L150,30 M50,40 L150,40 M50,50 L150,50 M50,60 L150,60 M50,70 L150,70 M50,80 L150,80 M50,90 L150,90" stroke="#4CAF50" stroke-width="2"/>
+            </svg>
+        </div>
+        
+        <p>Calculate how much plastic strip you can get by spiral-cutting a plastic bottle or cylinder.</p>
+        
+        <div class="unit-toggle">
+            <button id="mm-btn" class="active">Millimeters (mm)</button>
+            <button id="in-btn">Inches (in)</button>
+        </div>
+        
+        <div class="form-group">
+            <label for="diameter">Bottle/Cylinder Diameter</label>
+            <input type="number" id="diameter" step="0.1" placeholder="e.g. 65">
+            <span id="diameter-unit">mm</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="height">Bottle/Cylinder Height</label>
+            <input type="number" id="height" step="0.1" placeholder="e.g. 100">
+            <span id="height-unit">mm</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="strip-width">Desired Strip Width</label>
+            <input type="number" id="strip-width" step="0.1" placeholder="e.g. 10">
+            <span id="strip-width-unit">mm</span>
+        </div>
+        
+        <button id="calculate-btn">Calculate Strip Length</button>
+        
+        <!-- Updated Result Section -->
+        <div class="result" id="result">
+            <div class="result-title">You will get approximately:</div>
+            <div class="result-value" id="result-value">3.77 meters (3774 mm)</div>
+            <div class="result-detail">12.36 feet</div>
+            <p>This is the length of a continuous spiral-cut strip.</p>
+        </div>
+    </div>
+
+    <script>
+        // Unit toggle functionality
+        const mmBtn = document.getElementById('mm-btn');
+        const inBtn = document.getElementById('in-btn');
+        const diameterUnit = document.getElementById('diameter-unit');
+        const heightUnit = document.getElementById('height-unit');
+        const stripWidthUnit = document.getElementById('strip-width-unit');
+        
+        let currentUnit = 'mm';
+        
+        mmBtn.addEventListener('click', () => {
+            if (currentUnit !== 'mm') {
+                // Convert inputs from inches to mm
+                document.getElementById('diameter').value = (parseFloat(document.getElementById('diameter').value) * 25.4).toFixed(1);
+                document.getElementById('height').value = (parseFloat(document.getElementById('height').value) * 25.4).toFixed(1);
+                document.getElementById('strip-width').value = (parseFloat(document.getElementById('strip-width').value) * 25.4).toFixed(1);
+                
+                currentUnit = 'mm';
+                updateUnitDisplay();
+                mmBtn.classList.add('active');
+                inBtn.classList.remove('active');
+            }
+        });
+        
+        inBtn.addEventListener('click', () => {
+            if (currentUnit !== 'in') {
+                // Convert inputs from mm to inches
+                document.getElementById('diameter').value = (parseFloat(document.getElementById('diameter').value) / 25.4).toFixed(2);
+                document.getElementById('height').value = (parseFloat(document.getElementById('height').value) / 25.4).toFixed(2);
+                document.getElementById('strip-width').value = (parseFloat(document.getElementById('strip-width').value) / 25.4).toFixed(2);
+                
+                currentUnit = 'in';
+                updateUnitDisplay();
+                inBtn.classList.add('active');
+                mmBtn.classList.remove('active');
+            }
+        });
+        
+        function updateUnitDisplay() {
+            const unit = currentUnit === 'mm' ? 'mm' : 'in';
+            diameterUnit.textContent = unit;
+            heightUnit.textContent = unit;
+            stripWidthUnit.textContent = unit;
+        }
+        
+        // Calculation functionality
+        document.getElementById('calculate-btn').addEventListener('click', calculateStripLength);
+        
+        function calculateStripLength() {
+            const diameter = parseFloat(document.getElementById('diameter').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const stripWidth = parseFloat(document.getElementById('strip-width').value);
+            
+            if (isNaN(diameter) || isNaN(height) || isNaN(stripWidth)) {
+                alert('Please enter valid numbers for all fields');
+                return;
+            }
+            
+            if (diameter <= 0 || height <= 0 || stripWidth <= 0) {
+                alert('All values must be greater than zero');
+                return;
+            }
+            
+            if (stripWidth > height) {
+                alert('Strip width cannot be greater than cylinder height');
+                return;
+            }
+            
+            // Perform calculation
+            const circumference = Math.PI * diameter;
+            const turns = height / stripWidth;
+            const stripLength = Math.sqrt(Math.pow(circumference, 2) + Math.pow(stripWidth, 2)) * turns;
+            
+            // Display result (formatted like reference image)
+            const resultValue = document.getElementById('result-value');
+            const resultDetail = document.querySelector('.result-detail');
+            
+            if (currentUnit === 'mm') {
+                if (stripLength >= 1000) {
+                    resultValue.textContent = `${(stripLength / 1000).toFixed(2)} meters (${Math.round(stripLength)} mm)`;
+                    resultDetail.textContent = `${(stripLength / 304.8).toFixed(2)} feet`;
+                } else {
+                    resultValue.textContent = `${Math.round(stripLength)} mm`;
+                    resultDetail.textContent = `${(stripLength / 25.4).toFixed(2)} inches`;
+                }
+            } else {
+                const inches = stripLength;
+                if (inches >= 36) {
+                    const feet = (inches / 12).toFixed(2);
+                    resultValue.textContent = `${feet} feet (${inches.toFixed(1)} in)`;
+                    resultDetail.textContent = `${(inches * 25.4).toFixed(0)} mm`;
+                } else {
+                    resultValue.textContent = `${inches.toFixed(1)} inches`;
+                    resultDetail.textContent = `${(inches * 25.4).toFixed(0)} mm`;
+                }
+            }
+            
+            document.getElementById('result').style.display = 'block';
+        }
+        
+        // Allow form submission with Enter key
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateStripLength();
+            }
+        });
+    </script>
+</body>
+</html>
